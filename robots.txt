@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://best-iptv-sub.github.io/tivimate-5-3-2-error-playlist-failed-to-load/sitemap.xml

@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TiviMate 5.3.2 Error — Playlist Failed to Load: Fixed (2026)</title>
+  <meta name="description" content="Step-by-step guide to fix the 'Failed to load playlist' error in TiviMate 5.3.2. Covers expired subscriptions, wrong server URLs, cache issues, and server problems.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://best-iptv-sub.github.io/tivimate-5-3-2-error-playlist-failed-to-load/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { manrope: ['Manrope', 'sans-serif'] },
+          colors: { red: { 600: '#ef233c', 700: '#c81d33' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { font-family: 'Manrope', sans-serif; }
+    body { background-color: #09090b; }
+    .accent { color: #ef233c; }
+    .btn-primary {
+      background: #ef233c;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: 0.02em;
+      transition: background 0.2s, transform 0.1s;
+      display: inline-block;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: #c81d33; transform: translateY(-1px); }
+    .btn-outline {
+      border: 1.5px solid rgba(255,255,255,0.15);
+      color: white;
+      padding: 13px 32px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 15px;
+      transition: border-color 0.2s, background 0.2s;
+      display: inline-block;
+      text-decoration: none;
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.08); }
+    .card {
+      background: rgba(24,24,27,0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      backdrop-filter: blur(12px);
+    }
+    .gradient-text {
+      background: linear-gradient(180deg, #fff 0%, rgba(255,255,255,0.6) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-label {
+      display: inline-block;
+      background: rgba(239,35,60,0.1);
+      border: 1px solid rgba(239,35,60,0.25);
+      color: #ef233c;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .step-num {
+      width: 44px; height: 44px;
+      background: #ef233c;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 800; color: white; flex-shrink: 0;
+    }
+    .grid-bg {
+      background-image: linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black 40%, transparent 80%);
+    }
+    .live-dot {
+      display: inline-block;
+      width: 8px; height: 8px;
+      background: #ef233c;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239,35,60,0.4); }
+      50% { opacity: 0.8; box-shadow: 0 0 0 6px rgba(239,35,60,0); }
+    }
+    @media(max-width:768px){
+      .hero-title { font-size: 2.6rem !important; }
+    }
+    .quick-answer {
+      background: rgba(239,35,60,0.06);
+      border: 1px solid rgba(239,35,60,0.2);
+      border-radius: 16px;
+      border-left: 4px solid #ef233c;
+    }
+    .table-wrap { overflow-x: auto; }
+    .tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .tbl th { text-align: left; padding: 12px 16px; background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.6); font-weight: 700; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .tbl td { padding: 14px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); color: rgba(255,255,255,0.85); }
+    .tbl tr:last-child td { border-bottom: none; }
+    .badge-green { display: inline-block; background: rgba(34,197,94,0.12); color: #22c55e; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 100px; }
+    .badge-red { display: inline-block; background: rgba(239,35,60,0.12); color: #ef233c; font-size: 12px; font-weight: 700; padding: 2px 10px; border-radius: 100px; }
+    .faq-item { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .faq-answer { display: none; }
+    .faq-item.open .faq-answer { display: block; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 0.2s; display: inline-block; }
+    .wa-ring{position:absolute;inset:0;border-radius:50%;border:2px solid #25D366;animation:waRing 2s ease-out infinite;}
+    @keyframes waRing{0%{transform:scale(1);opacity:0.6}100%{transform:scale(2.1);opacity:0}}
+    .wa-btn{display:inline-flex;align-items:center;gap:12px;background:#25D366;color:white;padding:16px 36px;border-radius:12px;font-weight:700;font-size:16px;text-decoration:none;transition:background 0.2s,transform 0.15s;box-shadow:0 4px 24px rgba(37,211,102,0.3);}
+    .wa-btn:hover{background:#1ebe4a;transform:translateY(-2px);box-shadow:0 8px 36px rgba(37,211,102,0.5);}
+    .code-snip { background: rgba(0,0,0,0.4); border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 10px 14px; font-family: 'Courier New', monospace; font-size: 13px; color: #22c55e; display: inline-block; word-break: break-all; }
+  </style>
+</head>
+<body class="text-white antialiased">
+
+<!-- NAV -->
+<header class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-md border-b border-white/5">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between h-16">
+    <div class="flex items-center gap-2">
+      <div class="w-7 h-7 rounded-md bg-red-600 flex items-center justify-center">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+      </div>
+      <span class="font-bold text-lg tracking-tight">TiviMate <span class="accent">Fix</span></span>
+    </div>
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+      <a href="#steps" class="hover:text-white transition-colors">Troubleshooting</a>
+      <a href="#url-format" class="hover:text-white transition-colors">URL Format</a>
+      <a href="#diagnosis" class="hover:text-white transition-colors">Error Diagnosis</a>
+      <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+    </nav>
+    <a href="#order" class="btn-primary" style="padding:10px 22px;font-size:14px;">Get Free Trial</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="relative min-h-[90vh] flex flex-col items-center justify-center pt-28 pb-20 overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full blur-[140px]" style="background:rgba(239,35,60,0.06);"></div>
+    <div class="grid-bg absolute inset-0"></div>
+  </div>
+  <div class="relative z-10 text-center px-4 max-w-4xl mx-auto">
+    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full mb-8 border border-white/10 bg-white/5 backdrop-blur-sm text-xs font-semibold text-red-200 tracking-wide">
+      <span class="live-dot"></span>
+      <span>Updated June 2026 — Works for all TiviMate versions</span>
+    </div>
+    <h1 class="hero-title gradient-text font-extrabold leading-[1.1] mb-6" style="font-size:4rem;">
+      TiviMate 5.3.2 Error —<br><span class="accent" style="-webkit-text-fill-color:#ef233c;">Playlist Failed to Load</span>: Fixed
+    </h1>
+    <p class="text-zinc-400 text-xl max-w-3xl mx-auto mb-6 leading-relaxed">
+      Step-by-step troubleshooting guide to fix the <strong class="text-white">"Failed to load playlist"</strong> error in TiviMate 5.3.2. Covers expired subscriptions, wrong server URLs, cache corruption, and server-side issues.
+    </p>
+    <!-- Quick Answer -->
+    <div class="quick-answer p-6 max-w-2xl mx-auto text-left">
+      <div class="flex items-center gap-2 mb-2">
+        <span class="text-red-600 font-extrabold text-lg">⚡</span>
+        <span class="font-bold text-white">Quick Answer</span>
+      </div>
+      <p class="text-zinc-300 text-sm leading-relaxed">
+        The <strong>"Failed to load playlist"</strong> error in TiviMate 5.3.2 is usually caused by one of three things: <strong>an expired subscription</strong>, <strong>an incorrect server URL format</strong>, or <strong>corrupted cache data</strong>. Follow the steps below in order — most users resolve it in under 5 minutes.
+      </p>
+    </div>
+  </div>
+  <div class="relative z-10 w-full mt-20 border-y border-white/5 bg-white/[0.02] py-8">
+    <div class="max-w-lg mx-auto px-4 text-center">
+      <img src="assets/devices.webp" alt="TiviMate works on Firestick, Android TV, NVIDIA Shield, Chromecast, Smart TV" class="mx-auto w-full opacity-90 drop-shadow-[0_0_40px_rgba(239,35,60,0.15)]">
+    </div>
+  </div>
+</section>
+
+<!-- TROUBLESHOOTING STEPS -->
+<section id="steps" class="py-24 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-16">
+    <span class="section-label">Fix Guide</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4">6 Steps to Fix the Playlist Error</h2>
+    <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">Follow these steps <strong class="text-white">in order</strong>. Most users only need Step 1 or 2.</p>
+  </div>
+  <div class="space-y-5">
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">1</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Check if Your Subscription Expired</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-3">This is the #1 cause. If your IPTV subscription has expired, TiviMate will show "Failed to load playlist" immediately. Contact your provider or check your account dashboard to see if your plan is still active.</p>
+        <span class="badge-green">90% of cases resolved here</span>
+      </div>
+    </div>
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">2</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Delete &amp; Re-Add the Playlist</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-3">Sometimes the playlist entry gets corrupted. Go to <strong class="text-white">Settings → Playlists</strong>, delete the problematic playlist, then add it again with <strong class="text-white">fresh credentials</strong> from your provider. Make sure to copy the URL exactly — no extra spaces.</p>
+      </div>
+    </div>
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">3</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Verify Your Server URL Format</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed mb-3">A single wrong character in the URL can cause the error. See the <a href="#url-format" class="accent underline">URL Format Table</a> below for correct examples.</p>
+        <div class="flex flex-wrap gap-3 mt-3">
+          <span class="badge-green">Use http:// not https://</span>
+          <span class="badge-green">Include correct port</span>
+          <span class="badge-red">No trailing slash</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">4</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Clear TiviMate Cache</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">A corrupted cache can block playlist loading. Go to your device's <strong class="text-white">Settings → Apps → TiviMate → Storage → Clear Cache</strong>. <strong class="text-red-500">Do NOT tap "Clear Data"</strong> — that will delete all your settings and playlists.</p>
+      </div>
+    </div>
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">5</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Reinstall TiviMate Completely</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">If nothing else works, uninstall TiviMate, restart your device, then install the latest version from the official source (Google Play or the TiviMate website at <span class="accent">tivimate.com</span>). Re-add your playlist with fresh credentials.</p>
+      </div>
+    </div>
+
+    <div class="card p-6 flex gap-5 items-start">
+      <div class="step-num">6</div>
+      <div>
+        <h3 class="font-bold text-white text-lg mb-1">Contact Your IPTV Provider for New Credentials</h3>
+        <p class="text-zinc-400 text-sm leading-relaxed">If all steps above fail, the issue may be on the provider's end — server down, DNS change, or credential reset. Ask for a fresh playlist URL and verify their server is online.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- URL FORMAT TABLE -->
+<section id="url-format" class="py-24 px-4 border-t border-white/5 bg-white/[0.015]">
+  <div class="max-w-4xl mx-auto">
+    <div class="text-center mb-14">
+      <span class="section-label">URL Reference</span>
+      <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4">Correct vs Incorrect URL Formats</h2>
+      <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">One wrong character and TiviMate will refuse to load the playlist. Compare the examples below.</p>
+    </div>
+    <div class="card p-6">
+      <div class="table-wrap">
+        <table class="tbl">
+          <thead>
+            <tr>
+              <th>Format</th>
+              <th>Example URL</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="font-semibold text-white">With http://</td>
+              <td><span class="text-green-400 font-mono text-sm">http://example.com:8080/get.php?username=user&amp;password=pass</span></td>
+              <td><span class="badge-green">Correct</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-white">Wrong protocol (https)</td>
+              <td><span class="text-red-400 font-mono text-sm">https://example.com:8080/get.php?username=user&amp;password=pass</span></td>
+              <td><span class="badge-red">Incorrect</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-white">Missing port</td>
+              <td><span class="text-red-400 font-mono text-sm">http://example.com/get.php?username=user&amp;password=pass</span></td>
+              <td><span class="badge-red">Incorrect</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-white">Trailing slash</td>
+              <td><span class="text-red-400 font-mono text-sm">http://example.com:8080/get.php?username=user&amp;password=pass/</span></td>
+              <td><span class="badge-red">Incorrect</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-white">With Xtream Codes API</td>
+              <td><span class="text-green-400 font-mono text-sm">http://example.com:8080/player_api.php?username=user&amp;password=pass</span></td>
+              <td><span class="badge-green">Correct</span></td>
+            </tr>
+            <tr>
+              <td class="font-semibold text-white">M3U URL format</td>
+              <td><span class="text-green-400 font-mono text-sm">http://example.com:8080/get.php?username=user&amp;password=pass&amp;type=m3u_plus</span></td>
+              <td><span class="badge-green">Correct</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ERROR DIAGNOSIS TABLE -->
+<section id="diagnosis" class="py-24 px-4 max-w-4xl mx-auto">
+  <div class="text-center mb-14">
+    <span class="section-label">Diagnosis</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4">Error Diagnosis Table</h2>
+    <p class="text-zinc-400 text-lg mt-4 max-w-2xl mx-auto">Match your exact error message to find the right fix.</p>
+  </div>
+  <div class="card p-6">
+    <div class="table-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Error Message</th>
+            <th>Likely Cause</th>
+            <th>Try This Fix</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="font-semibold text-white">"Failed to load playlist"</td>
+            <td>Expired subscription or wrong URL</td>
+            <td>Step 1 then Step 2</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-white">"Playlist not found"</td>
+            <td>Deleted or renamed playlist file</td>
+            <td>Re-add playlist with fresh URL</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-white">"Connection refused"</td>
+            <td>Server down or wrong port</td>
+            <td>Verify URL port &amp; contact provider</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-white">"Invalid username or password"</td>
+            <td>Credentials changed or expired</td>
+            <td>Ask provider for new credentials</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-white">"Failed to fetch playlist: timed out"</td>
+            <td>Network issue or slow server</td>
+            <td>Check internet, try Step 4 (clear cache)</td>
+          </tr>
+          <tr>
+            <td class="font-semibold text-white">"Empty playlist"</td>
+            <td>Provider has no channels on your plan</td>
+            <td>Contact provider to assign channels</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-24 px-4 max-w-4xl mx-auto border-t border-white/5">
+  <div class="text-center mb-16">
+    <span class="section-label">FAQ</span>
+    <h2 class="gradient-text text-4xl font-extrabold mt-4">TiviMate Playlist Error — FAQ</h2>
+  </div>
+  <div class="space-y-2" id="faq-container">
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Why does TiviMate say "Failed to load playlist" all of a sudden?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        This usually means your subscription expired, or your IPTV provider changed their server URL. Contact your provider first, then follow the steps above to re-add your playlist.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Should I use http:// or https:// in TiviMate?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        <strong class="text-white">Always use http://</strong>. Most IPTV servers do not support https://, and TiviMate may fail to load the playlist if you use the wrong protocol. Check the URL Format table above for examples.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Will clearing TiviMate data delete my playlists?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        Yes. <strong class="text-red-400">Clear Data</strong> removes all your settings, playlists, and login info. Only use <strong class="text-white">Clear Cache</strong> (Settings → Apps → TiviMate → Storage → Clear Cache). Clear Data should be a last resort.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Does reinstalling TiviMate fix the playlist error?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        Often yes — a fresh install clears all corrupted data. Uninstall, restart your device, and install the latest version from the official TiviMate website or Google Play Store.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">Can my IPTV provider fix the "Failed to load playlist" error?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        Yes. If your subscription is active and the URL is correct, the problem may be on their end — server outage, DNS changes, or an account issue. Ask them to send you a fresh playlist URL.
+      </div>
+    </div>
+    <div class="faq-item card px-6 py-5 cursor-pointer" onclick="toggleFaq(this)">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-white">What is the correct TiviMate playlist URL format?</span>
+        <span class="faq-icon accent font-bold text-xl">+</span>
+      </div>
+      <div class="faq-answer mt-3 text-zinc-400 text-sm leading-relaxed">
+        The standard format is: <span class="code-snip">http://your-server.com:8080/get.php?username=USER&amp;password=PASS</span>. Replace USER and PASS with your credentials. Do not use https://, and do not add a trailing slash at the end.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA / ORDER -->
+<section id="order" class="py-24 px-4 border-t border-white/5">
+  <div class="max-w-2xl mx-auto text-center">
+    <span class="section-label">Need IPTV?</span>
+    <h2 class="gradient-text text-4xl md:text-5xl font-extrabold mt-4 mb-6">Try a Premium IPTV Service</h2>
+    <p class="text-zinc-400 text-lg mb-10 max-w-xl mx-auto">Still stuck? Start fresh with a reliable IPTV provider. Free 24-hour trial — no credit card needed. Message us on WhatsApp and we'll activate it in minutes.</p>
+    <div class="card p-10 md:p-14 flex flex-col items-center gap-7">
+      <div class="relative flex items-center justify-center" style="width:96px;height:96px;">
+        <span class="wa-ring"></span>
+        <span class="wa-ring" style="animation-delay:0.8s;"></span>
+        <div style="width:76px;height:76px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;box-shadow:0 8px 32px rgba(37,211,102,0.4);">
+          <svg width="42" height="42" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        </div>
+      </div>
+      <div>
+        <p class="text-white font-bold text-xl mb-2">Chat with us directly on WhatsApp</p>
+        <p class="text-zinc-400 text-sm">We'll set up your free 24h trial right away — no forms, no waiting</p>
+      </div>
+      <a href="https://wa.me/21623179016?text=Hi!%20I%27m%20having%20the%20TiviMate%20%22Failed%20to%20load%20playlist%22%20error%20and%20need%20help%20%F0%9F%99%8F" class="wa-btn" target="_blank" rel="noopener">
+        <svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M16 0C7.164 0 0 7.163 0 16c0 2.826.737 5.48 2.027 7.782L0 32l8.418-2.006A15.938 15.938 0 0016 32c8.836 0 16-7.163 16-16S24.836 0 16 0z" fill="white"/><path d="M23.676 19.926c-.34-.17-2.015-1.002-2.328-1.116-.313-.113-.54-.17-.768.17-.228.34-.883 1.116-1.082 1.346-.2.228-.398.255-.738.085-.34-.17-1.435-.532-2.734-1.697-1.01-.907-1.692-2.027-1.89-2.367-.198-.34-.02-.523.15-.692.153-.152.34-.397.51-.595.17-.198.227-.34.34-.567.114-.227.057-.425-.028-.595-.085-.17-.768-1.866-1.053-2.555-.277-.672-.56-.58-.768-.59-.2-.01-.425-.01-.652-.01s-.595.085-.908.425c-.312.34-1.194 1.165-1.194 2.84 0 1.675 1.223 3.293 1.393 3.52.17.228 2.407 3.68 5.833 5.159.815.353 1.451.563 1.947.72.818.26 1.563.223 2.151.135.656-.097 2.015-.824 2.3-1.619.284-.795.284-1.477.198-1.618-.085-.142-.313-.227-.652-.397z" fill="#25D366"/></svg>
+        Start My Free Trial on WhatsApp
+      </a>
+      <p class="text-zinc-500 text-sm">+216 23 179 016 &nbsp;·&nbsp; Available 24/7</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="py-12 px-4 border-t border-white/5">
+  <div class="max-w-5xl mx-auto">
+    <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 rounded-md bg-red-600 flex items-center justify-center">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2H6v2h12v-2h-2v-2h5c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z"/></svg>
+        </div>
+        <span class="font-bold">TiviMate <span class="accent">Fix</span></span>
+        <span class="text-zinc-600 text-sm ml-2">- TiviMate 5.3.2 Playlist Error Fix</span>
+      </div>
+      <div class="flex gap-6 text-zinc-500 text-sm">
+        <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+        <a href="#" class="hover:text-white transition-colors">Terms of Service</a>
+        <a href="#" class="hover:text-white transition-colors">Contact</a>
+        <a href="#faq" class="hover:text-white transition-colors">FAQ</a>
+      </div>
+    </div>
+    <p class="text-zinc-700 text-xs text-center mt-8">© 2026 TiviMate Fix. This guide is for informational and troubleshooting purposes. TiviMate is a trademark of AR Mobile Dev. Always verify local regulations regarding IPTV in your country.</p>
+  </div>
+</footer>
+
+<script>
+  function toggleFaq(item) {
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+</script>
+</body>
+</html>
